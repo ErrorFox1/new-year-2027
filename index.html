@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061532">
+  <title>С Новым 2027 годом!</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sound.js"></script>
+  <script defer src="post.js"></script>
+</head>
+<body>
+<div class="night">
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <div class="tools">
+      <button id="music" aria-label="Фоновая музыка" aria-pressed="true" title="Отключить музыку">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 17V6l12-3v12M8 9l12-3"/>
+          <ellipse cx="5" cy="17" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/>
+          <path class="mute" d="M2 2l20 20"/>
+        </svg>
+      </button>
+      <button id="motion" aria-label="Остановить снег">Ⅱ</button>
+    </div>
+  </header>
+  <main>
+    <div class="date">✦ &nbsp; 2027 &nbsp; ✦</div>
+    <div id="recipient"></div>
+    <h1>С Новым <em>годом!</em></h1>
+    <button class="gift" aria-label="Открыть подарок" aria-describedby="hint">
+      <span class="ground-shadow" aria-hidden="true"></span>
+      <span class="rays" aria-hidden="true"></span>
+      <span class="parcel">
+        <img src="gift.webp" class="base" alt="">
+        <img src="gift.webp" class="lid" alt="">
+      </span>
+      <span class="dust" aria-hidden="true"></span>
+      <span class="envelope" aria-hidden="true"><span>♥</span></span>
+    </button>
+    <div class="stars" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+    <div id="hint" role="status">Нажми на подарок 5 раз</div>
+  </main>
+</div>
+<aside>
+  <h2>Пусть в новом году будет</h2>
+  <div class="numbers">
+    <div><b>365</b>уютных вечеров</div>
+    <div><b>52</b>маленьких приключения</div>
+    <div><b>12</b>месяцев добрых новостей</div>
+    <div><b>∞</b>крепких объятий</div>
+  </div>
+</aside>
+<dialog id="letter">
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <article>
+  <button class="close" aria-label="Закрыть">×</button>
+  <div class="seal">♥</div>
+  <h2 id="salute"></h2>
+  <p>Знаешь, какой момент я люблю больше всего? Когда все уже за столом, кто-то смеётся на кухне и вдруг понимаешь, как хорошо, что мы есть друг у друга.</p>
+  <p>Пусть в этом году мы чаще говорим «давай увидимся» и в тот же день оказываемся за одним столом. Спасибо, что ты есть в моей жизни.</p>
+  <em>Крепко обнимаю!</em>
+  </article>
+</dialog>
+
+</body></html>
