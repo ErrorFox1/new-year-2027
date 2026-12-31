@@ -37,7 +37,7 @@ const ctx = canvas.getContext('2d');
 const scene = get('.night');
 const gift = get('.gift');
 const motion = get('#motion');
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = false;
 const flakes = Array.from({length:145}, () => ({
   x:Math.random(), y:Math.random(), size:0.4 + Math.random() ** 3 * 2.4
 }));
@@ -282,13 +282,16 @@ motion.onclick = () => {
   paused = !paused;
   updateMotion();
 };
+window.addEventListener('hashchange', () => {
+  paused = false;
+  updateMotion();
+});
 updateMotion();
 
 
 const letter = get('#letter');
 const stars = [...document.querySelectorAll('.stars span')];
 const hint = get('#hint');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let taps = 0;
 let shake;
 
@@ -317,7 +320,6 @@ function updateGift() {
 function reveal() {
   const source = get('.envelope').getBoundingClientRect();
   letter.showModal();
-  if (reduced.matches) return;
 
   const paper = letter.querySelector('article');
   const card = paper.getBoundingClientRect();
@@ -342,16 +344,12 @@ gift.onclick = () => {
   updateGift();
   shake?.cancel();
   if (taps === stars.length) {
-    if (reduced.matches) {
-      reveal();
-      return;
-    }
     gift.classList.add('unwrapping');
     setTimeout(() => {
       gift.classList.add('opened');
       setTimeout(reveal, 940);
     }, 680);
-  } else if (!reduced.matches) {
+  } else {
     shake = gift.animate([0,-1,1,-.5,0].map(step => ({
       transform:'rotate(' + step * (3 + taps) + 'deg) scale(' + (1 + Math.abs(step)*.07) + ')'
     })), {duration:300});
